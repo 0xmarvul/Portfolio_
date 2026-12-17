@@ -1,332 +1,543 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>0xMarvul | Cybersecurity & Bug Bounty Hunter</title>
-     <link rel="icon" type="image/png" href="New_0xMarvul.png">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0xMarvul</title>
+  <meta name="description" content="Marwan Khodair (0xMarvul) — penetration tester and bug bounty hunter. 70+ accepted vulnerability disclosures, Top 5 on the Yahoo program." />
+  <link rel="icon" type="image/jpeg" href="identity.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
-    <canvas id="matrix-canvas"></canvas>
-    
-    <nav class="nav">
-        <div class="nav-container">
-            <a href="#home" class="nav-logo glitch" data-text="0xmarvul">0xMarvul</a>
-            <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#stats">Stats</a>
-                <a href="#experience">Experience</a>
-                <a href="#projects">Projects</a>
-                <a href="#skills">Skills</a>
-                <a href="#contact">Contact</a>
-            </div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Mobile top bar -->
+  <div class="mobile-bar">
+    <a href="#top" class="brand"><span class="brand-mark">0x</span><span class="brand-name">Marvul</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span></button>
+  </div>
+
+  <div class="app" id="top">
+    <!-- ───────────── LEFT: identity console ───────────── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-scroll">
+        <div class="id-card">
+          <div class="avatar-wrap">
+            <img src="identity.jpg" alt="0xMarvul" class="avatar" />
+            <span class="avatar-status" title="Available"></span>
+          </div>
+          <h1 class="id-name">Marwan Khodair</h1>
+          <p class="id-handle mono">@0xmarvul</p>
+          <p class="id-role mono"><span class="accent">&gt;</span> <span id="typed"></span><span class="caret">_</span></p>
+          <p class="id-bio">Penetration tester &amp; bug bounty hunter. I dig through JS bundles, API traffic, and auth flows to find what scanners miss.</p>
+
+          <div class="id-stats">
+            <div class="id-stat"><span class="num mono" data-count="70" data-suffix="+">0</span><span class="lbl">accepted</span></div>
+            <div class="id-stat"><span class="num mono">Top 5</span><span class="lbl">Yahoo board</span></div>
+            <div class="id-stat"><span class="num mono" data-count="6">0</span><span class="lbl">writeups</span></div>
+          </div>
+
+          <div class="id-actions">
+            <a href="#contact" class="btn btn-primary" data-nav>Get in touch</a>
+            <button class="btn btn-ghost term-launch" id="termLaunch"><span class="mono accent">&gt;_</span> Terminal</button>
+          </div>
         </div>
-    </nav>
 
-    <section id="home" class="hero">
-        <div class="scanlines"></div>
-        <div class="crt-effect"></div>
-        <div class="hero-content">
-            <h1 class="glitch-text" data-text="MARWAN KHODAIR">MARWAN KHODAIR</h1>
-            <h2 class="subtitle">
-                <span class="cyber-bracket">[</span>
-                <span class="typing-text">Cybersecurity Professional & Bug Bounty Hunter</span>
-                <span class="cyber-bracket">]</span>
-            </h2>
-            <p class="tagline">
-                <span class="neon-text">Ethical Hacker</span> | 
-                <span class="neon-text">Penetration Tester</span> | 
-                <span class="neon-text">Red Teamer</span>
-            </p>
-            <div class="hero-buttons">
-                <a href="#contact" class="cyber-button">
-                    <span>&gt;_ Contact Me</span>
-                </a>
-                <a href="#projects" class="cyber-button secondary">
-                    <span>&gt;_ View Projects</span>
-                </a>
-            </div>
+        <nav class="side-nav" aria-label="Primary">
+          <a href="#about" data-nav><span class="mono idx">01</span> About</a>
+          <a href="#experience" data-nav><span class="mono idx">02</span> Experience</a>
+          <a href="#writeups" data-nav><span class="mono idx">03</span> Writeups</a>
+          <a href="#projects" data-nav><span class="mono idx">04</span> Projects</a>
+          <a href="#skills" data-nav><span class="mono idx">05</span> Skills</a>
+          <a href="#contact" data-nav><span class="mono idx">06</span> Contact</a>
+        </nav>
+
+        <div class="side-social">
+          <a href="https://github.com/0xmarvul" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+          <a href="https://linkedin.com/in/marwan-khodair" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+          <a href="https://x.com/0xmarvul" target="_blank" rel="noopener" aria-label="X">X</a>
         </div>
-        <div class="terminal-cursor"></div>
-    </section>
+        <p class="side-foot mono">© 2026 Marwan Khodair</p>
+      </div>
+    </aside>
 
-    <section id="about" class="section">
-        <div class="container">
-            <h2 class="section-title glitch" data-text="&gt; ABOUT_ME">&gt; ABOUT_ME</h2>
-            <div class="terminal-box fade-in">
-                <div class="terminal-header">
-                    <span class="terminal-button red"></span>
-                    <span class="terminal-button yellow"></span>
-                    <span class="terminal-button green"></span>
-                </div>
-                <div class="terminal-content">
-                    <p class="command-line"><span class="prompt">root@0xMarvul:~$</span> cat about.txt</p>
-                    <p class="output">
-                        Security researcher and bug bounty hunter with <span class="highlight">30+ accepted vulnerability disclosures</span>
-                        across some of the world's largest organizations. Strong passion for <span class="neon-text">ethical hacking</span>,
-                        <span class="neon-text">red teaming</span>, and <span class="neon-text">penetration testing</span>.
-                    </p>
-                    <p class="output">
-                        I specialize in <span class="highlight">web application and API security</span>, digging into JS bundles,
-                        API traffic, and authentication flows to find what automated scanners miss. Hunting on HackerOne and Intigriti,
-                        conducting in-depth security assessments and helping organizations improve their defensive posture.
-                    </p>
-                    <p class="output">
-                        <span class="cyber-bracket">[</span> Education <span class="cyber-bracket">]</span><br>
-                        📚 Bachelor's in Computers and Information Technology<br>
-                        🏫 Egyptian E-Learning University (EELU)<br>
-                        📅 2022 - 2026
-                    </p>
-                </div>
-            </div>
+    <!-- ───────────── RIGHT: content feed ───────────── -->
+    <main class="content">
+      <!-- INTRO -->
+      <section class="intro reveal">
+        <p class="intro-eyebrow mono"><span class="dot"></span> available for security work</p>
+        <h2 class="intro-head">I break things,<br /><span class="grad">ethically.</span></h2>
+        <p class="intro-sub">70+ accepted vulnerability disclosures across Yahoo, AT&amp;T, Spotify, IBM, the U.S. Department of Defense, and more. Here's a look at the work.</p>
+        <div class="intro-tags">
+          <span class="pill">Web</span><span class="pill">API</span><span class="pill">Android</span><span class="pill">HackerOne</span><span class="pill">Intigriti</span>
         </div>
-    </section>
+      </section>
 
-    <section id="stats" class="section dark">
-        <div class="container">
-            <h2 class="section-title glitch" data-text="&gt; BUG_BOUNTY_STATS">&gt; BUG_BOUNTY_STATS</h2>
-            <div class="stats-grid">
-                <div class="stat-card fade-in">
-                    <div class="stat-icon">⏱️</div>
-                    <div class="stat-value" id="hunting-duration">Calculating...</div>
-                    <div class="stat-label">Hunting Duration</div>
-                    <div class="stat-detail">Since Aug 1, 2025</div>
-                </div>
-                <div class="stat-card fade-in">
-                    <div class="stat-icon">✅</div>
-                    <div class="stat-value">30+</div>
-                    <div class="stat-label">Accepted</div>
-                    <div class="stat-detail">Valid Vulnerabilities</div>
-                </div>
-                <div class="stat-card fade-in">
-                    <div class="stat-icon">🔄</div>
-                    <div class="stat-value">20+</div>
-                    <div class="stat-label">Duplicates</div>
-                    <div class="stat-detail">Already Reported</div>
-                </div>
+      <!-- ABOUT -->
+      <section id="about" class="block">
+        <div class="block-head reveal"><span class="block-idx mono">01</span><h2>About</h2></div>
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p>Penetration tester and bug bounty hunter with <strong>70+ accepted vulnerability disclosures</strong> across some of the world's largest organizations. Strong passion for ethical hacking, penetration testing, and offensive security.</p>
+            <p>I specialize in <strong>web application and API security</strong>, digging into JavaScript bundles, API traffic, and authentication flows to surface what automated scanners miss. I hunt on <span class="accent">HackerOne</span> and <span class="accent">Intigriti</span>.</p>
+          </div>
+          <aside class="about-card reveal">
+            <h3 class="card-label">Education</h3>
+            <p class="edu-degree">B.Sc. Computers &amp; Information Technology</p>
+            <p class="edu-school">Egyptian E-Learning University (EELU)</p>
+            <p class="edu-date mono">2022 — 2026</p>
+            <div class="about-focus">
+              <span class="chip">Web Security</span><span class="chip">Android Security</span><span class="chip">Network Pentesting</span>
             </div>
-            <div class="domains-section fade-in">
-                <h3 class="subsection-title">Areas of Expertise</h3>
-                <div class="domains-grid">
-                    <div class="domain-badge">🌐 Web Security</div>
-                    <div class="domain-badge">📱 Android Security</div>
-                    <div class="domain-badge">🔗 Network Pentesting</div>
-                </div>
-            </div>
+          </aside>
         </div>
-    </section>
+      </section>
 
-    <section id="experience" class="section">
-        <div class="container">
-            <h2 class="section-title glitch" data-text="&gt; EXPERIENCE">&gt; EXPERIENCE</h2>
-            <div class="experience-item terminal-box fade-in">
-                <div class="terminal-header">
-                    <span class="terminal-button red"></span>
-                    <span class="terminal-button yellow"></span>
-                    <span class="terminal-button green"></span>
-                </div>
-                <div class="terminal-content">
-                    <h3 class="job-title">WE INNOVATE x ZeroSploit MEA Internship</h3>
-                        <p class="job-date"><span class="neon-text">July 2025 – Sep 2025</span></p>
-                    <ul class="experience-list">
-                        <li><span class="bullet">▹</span> Performed hands-on <span class="highlight">web application penetration testing</span>, 
-                            identifying and exploiting vulnerabilities including XSS, SQLi, SSRF, IDOR, LFI/RFI, and JWT flaws</li>
-                        <li><span class="bullet">▹</span> Conducted <span class="highlight">mobile penetration testing</span> for Android apps 
-                            using APK reverse engineering, component exploitation, SSL pinning bypass, and insecure data storage analysis</li>
-                        <li><span class="bullet">▹</span> Executed <span class="highlight">network pentesting</span> using tools like Metasploit 
-                            for scanning, exploitation, and privilege escalation</li>
-                    </ul>
-                </div>
+      <!-- EXPERIENCE -->
+      <section id="experience" class="block">
+        <div class="block-head reveal"><span class="block-idx mono">02</span><h2>Experience</h2></div>
+        <div class="timeline">
+          <article class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-top">
+                <h3 class="tl-title">Bug Bounty Hunter — Independent</h3>
+                <span class="tl-date mono">Aug 2025 — Present</span>
+              </div>
+              <ul class="tl-list">
+                <li><strong>70+ accepted vulnerability disclosures</strong> across Yahoo, AT&amp;T, Spotify, IBM, the U.S. Department of Defense, and more.</li>
+                <li><strong>Top 5</strong> on the Yahoo bug bounty program leaderboard.</li>
+                <li>Focused on web, API, and Android security: authentication bypasses, IDOR/BOLA, injection, and business-logic flaws.</li>
+                <li>Hunting on <span class="accent">HackerOne</span> and <span class="accent">Intigriti</span>; severities from Critical to Low.</li>
+              </ul>
             </div>
+          </article>
+          <article class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-top">
+                <h3 class="tl-title">WE INNOVATE &times; ZeroSploit MEA — Internship</h3>
+                <span class="tl-date mono">Jul 2025 — Sep 2025</span>
+              </div>
+              <ul class="tl-list">
+                <li>Hands-on <strong>web application penetration testing</strong>, identifying and exploiting XSS, SQLi, SSRF, IDOR, LFI/RFI, and JWT flaws.</li>
+                <li><strong>Mobile penetration testing</strong> of Android apps: APK reverse engineering, component exploitation, SSL pinning bypass, and insecure data storage analysis.</li>
+                <li><strong>Network pentesting</strong> with Metasploit for scanning, exploitation, and privilege escalation.</li>
+              </ul>
+            </div>
+          </article>
         </div>
-    </section>
+      </section>
 
-    <section id="projects" class="section dark">
-        <div class="container">
-            <h2 class="section-title glitch" data-text="&gt; PROJECTS">&gt; PROJECTS</h2>
-            <div class="project-card terminal-box fade-in">
-                <div class="terminal-header">
-                    <span class="terminal-button red"></span>
-                    <span class="terminal-button yellow"></span>
-                    <span class="terminal-button green"></span>
-                </div>
-                <div class="terminal-content">
-                    <h3 class="project-title">Bug Bounty Methodology Project</h3>
-                    <p class="project-date"><span class="neon-text">June 2025</span></p>
-                    <div class="project-description">
-                        <p>Developed a structured web-based bug bounty methodology covering the full engagement lifecycle—from recon to exploitation and reporting.</p>
-                        <ul class="project-features">
-                            <li><span class="bullet">▹</span> Mapped OWASP Top 10 and API Top 10 vulnerabilities to hands-on testing steps</li>
-                            <li><span class="bullet">▹</span> Integrated popular tools: Burp Suite, Nmap, Subfinder, Amass, Gobuster, Nuclei</li>
-                            <li><span class="bullet">▹</span> Focused on high-impact issues: IDOR, SSRF, business logic vulnerabilities, and authentication flaws</li>
-                            <li><span class="bullet">▹</span> Included ethical guidelines, reporting templates, and clear usage instructions</li>
-                        </ul>
-                    </div>
-                    <a href="https://0xmarvul.github.io/Bug-Bounty-Hunting-Checklist" target="_blank" class="cyber-button">
-                        <span>&gt;_ View Project</span>
-                    </a>
-                </div>
+      <!-- WRITEUPS -->
+      <section id="writeups" class="block">
+        <div class="block-head reveal"><span class="block-idx mono">03</span><h2>Writeups</h2></div>
+        <p class="writeups-intro reveal">Real bugs, told as stories. Hosts, IDs, and tokens are redacted where the program requires it. Click any card to read the full writeup.</p>
+        <div class="writeups-feed">
+
+          <article class="wu-card reveal crit" data-wu="dna">
+            <div class="wu-rail"><span class="wu-idx mono">01</span><span class="wu-stag mono">CRIT</span></div>
+            <div class="wu-body">
+              <div class="wu-card-top mono"><span class="wu-path">enterprise-portal</span><span class="wu-date">Jul 2026</span></div>
+              <h3 class="wu-title">The Token That Signed Itself</h3>
+              <p class="wu-hook">A non-production portal wired to live production data. I forged a JWT whose signature was the literal string <code>AAAA</code>, the backend never verified it, minted a real session with no password or MFA, then pulled 417 live employee accounts. The same broken check sat on 20+ endpoints.</p>
+              <div class="wu-tags mono"><span>#jwt</span><span>#idor</span><span>#auth-bypass</span></div>
+              <div class="wu-foot">
+                <div class="wu-metric"><span class="wu-metric-val">417</span><span class="wu-metric-lbl">live accounts</span></div>
+                <span class="wu-read">Read <span class="arrow">&rarr;</span></span>
+              </div>
             </div>
-            <div class="project-card terminal-box fade-in">
-                <div class="terminal-header">
-                    <span class="terminal-button red"></span>
-                    <span class="terminal-button yellow"></span>
-                    <span class="terminal-button green"></span>
-                </div>
-                <div class="terminal-content">
-                    <h3 class="project-title">0xMarvul RECON FLOW</h3>
-                    <p class="project-date"><span class="neon-text">2025</span></p>
-                    <div class="project-description">
-                        <p>Bash pipeline that chains subdomain enumeration, live host discovery, URL gathering, and sensitive file detection into a single automated recon workflow.</p>
-                        <ul class="project-features">
-                            <li><span class="bullet">▹</span> Automates the full recon phase from a single command</li>
-                            <li><span class="bullet">▹</span> Integrates Subfinder, httpx, ffuf, and Nuclei in sequence</li>
-                            <li><span class="bullet">▹</span> Outputs structured results ready for manual follow-up</li>
-                        </ul>
-                    </div>
-                    <a href="https://github.com/0xmarvul/0xMarvul_RECON_FLOW" target="_blank" class="cyber-button">
-                        <span>&gt;_ View Project</span>
-                    </a>
-                </div>
+          </article>
+
+          <article class="wu-card reveal crit" data-wu="workforce">
+            <div class="wu-rail"><span class="wu-idx mono">02</span><span class="wu-stag mono">CRIT</span></div>
+            <div class="wu-body">
+              <div class="wu-card-top mono"><span class="wu-path">enterprise-platform</span><span class="wu-date">Aug 2026</span></div>
+              <h3 class="wu-title">The Menu Was Hidden, The Data Wasn't</h3>
+              <p class="wu-hook">An enterprise coaching platform checked permissions only in the browser. The JWT's permission list decided which Angular menus rendered; the API never read it. So the lowest-privilege Agent account, three permissions, pulled the entire <strong>37,712-person workforce directory</strong> and 36,645-relationship org graph, byte-for-byte identical to the Administrator's response, then reached the role-assignment and impersonation endpoints too.</p>
+              <div class="wu-tags mono"><span>#broken-access-control</span><span>#privilege-escalation</span><span>#idor</span></div>
+              <div class="wu-foot">
+                <div class="wu-metric"><span class="wu-metric-val">37,712</span><span class="wu-metric-lbl">workforce records</span></div>
+                <span class="wu-read">Read <span class="arrow">&rarr;</span></span>
+              </div>
             </div>
+          </article>
+
+          <article class="wu-card reveal high" data-wu="training">
+            <div class="wu-rail"><span class="wu-idx mono">03</span><span class="wu-stag mono">HIGH</span></div>
+            <div class="wu-body">
+              <div class="wu-card-top mono"><span class="wu-path">enterprise-platform</span><span class="wu-date">Aug 2026</span></div>
+              <h3 class="wu-title">The Parameter That Believed Anyone</h3>
+              <p class="wu-hook">A large enterprise's call-center training platform trusted an <code>empId</code> from the request instead of the session token. The lowest-privilege Agent role could read any employee's three years of training records, a five-year click-by-click activity log, and the full management chain. Seven IDs, seven 200s, never a 403.</p>
+              <div class="wu-tags mono"><span>#idor</span><span>#bola</span><span>#broken-auth</span></div>
+              <div class="wu-foot">
+                <div class="wu-metric"><span class="wu-metric-val">5 yrs</span><span class="wu-metric-lbl">activity exposed</span></div>
+                <span class="wu-read">Read <span class="arrow">&rarr;</span></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="wu-card reveal high" data-wu="wallet">
+            <div class="wu-rail"><span class="wu-idx mono">04</span><span class="wu-stag mono">HIGH</span></div>
+            <div class="wu-body">
+              <div class="wu-card-top mono"><span class="wu-path">major-tech-platform</span><span class="wu-date">Feb 2026</span></div>
+              <h3 class="wu-title">They Said No Sensitive Data</h3>
+              <p class="wu-hook">An unauthenticated admin panel on a major tech platform's stage environment, with confirmed write access alongside 1,247 cards and 892 live users. A public Swagger spec mapped 100+ endpoints; the listings leaked user and org IDs plus live distribution tokens; the push pipeline fired for anonymous callers; and an Apple Wallet token pulled from a public <code>.pkpass</code> authenticated requests for every other pass on the platform. They called it Medium. The impact made it High.</p>
+              <div class="wu-tags mono"><span>#broken-auth</span><span>#idor</span><span>#apple-wallet</span></div>
+              <div class="wu-foot">
+                <div class="wu-metric"><span class="wu-metric-val">1 token</span><span class="wu-metric-lbl">unlocks every pass</span></div>
+                <span class="wu-read">Read <span class="arrow">&rarr;</span></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="wu-card reveal med" data-wu="xss">
+            <div class="wu-rail"><span class="wu-idx mono">05</span><span class="wu-stag mono">MED</span></div>
+            <div class="wu-body">
+              <div class="wu-card-top mono"><span class="wu-path">major-tech-platform</span><span class="wu-date">Apr 2026</span></div>
+              <h3 class="wu-title">The Page That Talked Too Much</h3>
+              <p class="wu-hook">An Okta error page ran with PHP <code>display_errors</code> on, printing the exact GET parameters and internal file paths it read. The <code>error</code> parameter reflected input with no encoding and no CSP, so a single crafted URL runs JavaScript on the target origin.</p>
+              <div class="wu-tags mono"><span>#xss</span><span>#info-disclosure</span></div>
+              <div class="wu-foot">
+                <div class="wu-metric"><span class="wu-metric-val">1 URL</span><span class="wu-metric-lbl">runs JS on origin</span></div>
+                <span class="wu-read">Read <span class="arrow">&rarr;</span></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="wu-card reveal info" data-wu="github">
+            <div class="wu-rail"><span class="wu-idx mono">06</span><span class="wu-stag mono">INFO</span></div>
+            <div class="wu-body">
+              <div class="wu-card-top mono"><span class="wu-path">github/awesome-copilot</span><span class="wu-date">Jul 2026</span></div>
+              <h3 class="wu-title">Five Green Checkmarks I Typed Myself</h3>
+              <p class="wu-hook">GitHub's <code>awesome-copilot</code> bot built a Markdown results table from an attacker-controlled plugin name with no escaping. Using pipe characters I forged five green checkmarks that pushed the real, failing results off the edge of the table, turning the repo's own bot into a fake approval. Publicly fixed in PRs #2444 and #2445.</p>
+              <div class="wu-tags mono"><span>#markdown-injection</span><span>#github-actions</span><span>#supply-chain</span></div>
+              <div class="wu-foot">
+                <div class="wu-metric"><span class="wu-metric-val">5</span><span class="wu-metric-lbl">forged checkmarks</span></div>
+                <span class="wu-read">Read <span class="arrow">&rarr;</span></span>
+              </div>
+            </div>
+          </article>
+
         </div>
-    </section>
+      </section>
 
-    <section id="skills" class="section">
-        <div class="container">
-            <h2 class="section-title glitch" data-text="&gt; SKILLS">&gt; SKILLS</h2>
-            <div class="skills-grid">
-                <div class="skill-category terminal-box fade-in">
-                    <h3 class="category-title">💻 Programming Languages</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">C++</span>
-                        <span class="skill-tag">HTML</span>
-                        <span class="skill-tag">CSS</span>
-                    </div>
-                </div>
-                <div class="skill-category terminal-box fade-in">
-                    <h3 class="category-title">🔧 Pentesting Tools</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Burp Suite</span>
-                        <span class="skill-tag">Nmap</span>
-                        <span class="skill-tag">Metasploit</span>
-                        <span class="skill-tag">Subfinder</span>
-                        <span class="skill-tag">Amass</span>
-                        <span class="skill-tag">dirsearch</span>
-                        <span class="skill-tag">FFUF</span>
-                        <span class="skill-tag">sqlmap</span>
-                    </div>
-                </div>
-                <div class="skill-category terminal-box fade-in">
-                    <h3 class="category-title">🛡️ Security Domains</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">OWASP Top 10</span>
-                        <span class="skill-tag">API Top 10</span>
-                        <span class="skill-tag">IDOR</span>
-                        <span class="skill-tag">SSRF</span>
-                        <span class="skill-tag">XSS</span>
-                        <span class="skill-tag">SQLi</span>
-                        <span class="skill-tag">JWT Attacks</span>
-                        <span class="skill-tag">Business Logic</span>
-                    </div>
-                </div>
-                <div class="skill-category terminal-box fade-in">
-                    <h3 class="category-title">🖥️ Operating Systems</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Kali Linux</span>
-                        <span class="skill-tag">Ubuntu</span>
-                        <span class="skill-tag">Windows</span>
-                    </div>
-                </div>
+      <!-- PROJECTS -->
+      <section id="projects" class="block">
+        <div class="block-head reveal"><span class="block-idx mono">04</span><h2>Projects</h2></div>
+        <div class="projects-grid">
+          <article class="project reveal">
+            <div class="project-top">
+              <h3 class="project-title">Bug Bounty Methodology</h3>
+              <span class="project-date mono">Jun 2025</span>
             </div>
-
-            <div class="certifications-section fade-in">
-                <h3 class="subsection-title">🏆 Certifications</h3>
-                <div class="cert-list">
-                    <div class="cert-item">
-                        <span class="cert-name">Cybersecurity – Microsoft x Sprints Summer Camp</span>
-                        <span class="cert-date">Jul 2025</span>
-                    </div>
-                    <div class="cert-item">
-                        <span class="cert-name">Microsoft SC-900 – Security, Compliance, and Identity Fundamentals</span>
-                        <span class="cert-date">Sep 2024</span>
-                    </div>
-                    <div class="cert-item">
-                        <span class="cert-name">Cisco Ethical Hacker</span>
-                        <span class="cert-date">Jul 2024</span>
-                    </div>
-                    <div class="cert-item">
-                        <span class="cert-name">Google Cybersecurity Professional Certificate</span>
-                        <span class="cert-date">Jun 2024</span>
-                    </div>
-                    <div class="cert-item">
-                        <span class="cert-name">Ethical Hacking</span>
-                        <span class="cert-date">Apr 2024</span>
-                    </div>
-                    <div class="cert-item">
-                        <span class="cert-name">Python Programming</span>
-                        <span class="cert-date">Apr 2024</span>
-                    </div>
-                    <div class="cert-item">
-                        <span class="cert-name">HTML & CSS</span>
-                        <span class="cert-date">Feb 2023</span>
-                    </div>
-                    <div class="cert-item">
-                        <span class="cert-name">C++</span>
-                        <span class="cert-date">Jan 2023</span>
-                    </div>
-                </div>
+            <p class="project-desc">A structured, web-based methodology covering the full engagement lifecycle, from recon to exploitation and reporting.</p>
+            <ul class="project-points">
+              <li>OWASP Top 10 and API Top 10 mapped to hands-on testing steps</li>
+              <li>Integrates Burp Suite, Nmap, Subfinder, Amass, Gobuster, Nuclei</li>
+              <li>Focused on IDOR, SSRF, business logic, and auth flaws</li>
+            </ul>
+            <div class="project-foot">
+              <span class="tag mono">#methodology</span>
+              <a href="https://0xmarvul.github.io/Bug-Bounty-Hunting-Checklist" target="_blank" rel="noopener" class="project-link">View project <span class="arrow">&rarr;</span></a>
             </div>
-        </div>
-    </section>
+          </article>
 
-    <section id="contact" class="section dark">
-        <div class="container">
-            <h2 class="section-title glitch" data-text="&gt; CONTACT">&gt; CONTACT</h2>
-            <div class="contact-container terminal-box fade-in">
-                <div class="terminal-header">
-                    <span class="terminal-button red"></span>
-                    <span class="terminal-button yellow"></span>
-                    <span class="terminal-button green"></span>
-                </div>
-                <div class="terminal-content">
-                    <p class="command-line"><span class="prompt">root@0xMarvul:~$</span> cat contact.txt</p>
-                    <div class="contact-info">
-                        <div class="contact-item">
-                            <span class="contact-icon">📧</span>
-                            <a href="mailto:marwankhodair0@gmail.com" class="contact-link">marwankhodair0@gmail.com</a>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-icon">📱</span>
-                            <a href="tel:+201111439728" class="contact-link">+20 111 143 9728</a>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-icon">💼</span>
-                            <a href="https://linkedin.com/in/marwan-khodair" target="_blank" class="contact-link">linkedin.com/in/marwan-khodair</a>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-icon">🐙</span>
-                            <a href="https://github.com/0xmarvul" target="_blank" class="contact-link">github.com/0xmarvul</a>
-                        </div>
-                    </div>
-                </div>
+          <article class="project reveal">
+            <div class="project-top">
+              <h3 class="project-title">0xMarvul RECON FLOW</h3>
+              <span class="project-date mono">2025</span>
             </div>
+            <p class="project-desc">A Bash pipeline chaining subdomain enumeration, live host discovery, URL gathering, and sensitive file detection into one automated recon workflow.</p>
+            <ul class="project-points">
+              <li>Runs the full recon phase from a single command</li>
+              <li>Chains Subfinder, httpx, ffuf, and Nuclei in sequence</li>
+              <li>Outputs structured results ready for manual follow-up</li>
+            </ul>
+            <div class="project-foot">
+              <span class="tag mono">#recon</span>
+              <a href="https://github.com/0xmarvul/0xMarvul_RECON_FLOW" target="_blank" rel="noopener" class="project-link">View project <span class="arrow">&rarr;</span></a>
+            </div>
+          </article>
         </div>
-    </section>
+      </section>
 
-    <footer class="footer">
-        <div class="container">
-            <p class="footer-text">
-                <span class="cyber-bracket">[</span>
-                Designed & Built by <span class="neon-text">0xMarvul</span>
-                <span class="cyber-bracket">]</span>
-            </p>
-            <p class="footer-copyright">©2025 Marwan Khodair. All rights reserved.</p>
+      <!-- SKILLS -->
+      <section id="skills" class="block">
+        <div class="block-head reveal"><span class="block-idx mono">05</span><h2>Skills</h2></div>
+        <div class="skills-grid">
+          <div class="skill-group reveal">
+            <h3 class="skill-head"><span class="mono accent">01</span> Programming</h3>
+            <div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">C++</span><span class="skill-tag">HTML</span><span class="skill-tag">CSS</span></div>
+          </div>
+          <div class="skill-group reveal">
+            <h3 class="skill-head"><span class="mono accent">02</span> Pentesting Tools</h3>
+            <div class="skill-tags"><span class="skill-tag">Burp Suite</span><span class="skill-tag">Nmap</span><span class="skill-tag">Metasploit</span><span class="skill-tag">Subfinder</span><span class="skill-tag">Amass</span><span class="skill-tag">dirsearch</span><span class="skill-tag">FFUF</span><span class="skill-tag">sqlmap</span></div>
+          </div>
+          <div class="skill-group reveal">
+            <h3 class="skill-head"><span class="mono accent">03</span> Security Domains</h3>
+            <div class="skill-tags"><span class="skill-tag">OWASP Top 10</span><span class="skill-tag">API Top 10</span><span class="skill-tag">IDOR</span><span class="skill-tag">SSRF</span><span class="skill-tag">XSS</span><span class="skill-tag">SQLi</span><span class="skill-tag">JWT Attacks</span><span class="skill-tag">Business Logic</span></div>
+          </div>
+          <div class="skill-group reveal">
+            <h3 class="skill-head"><span class="mono accent">04</span> Operating Systems</h3>
+            <div class="skill-tags"><span class="skill-tag">Kali Linux</span><span class="skill-tag">Ubuntu</span><span class="skill-tag">Windows</span></div>
+          </div>
         </div>
-    </footer>
+      </section>
 
-    <script src="script.js"></script>
+      <!-- CONTACT -->
+      <section id="contact" class="block">
+        <div class="block-head reveal"><span class="block-idx mono">06</span><h2>Contact</h2></div>
+        <div class="contact-wrap reveal">
+          <div class="contact-lead">
+            <h3>Let's work together.</h3>
+            <p>Open to penetration testing, bug bounty collaboration, and offensive security engagements. The fastest way to reach me is email.</p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:marwankhodair0@gmail.com" class="contact-link"><span class="cl-key mono">email</span><span class="cl-val">marwankhodair0@gmail.com</span></a>
+            <a href="tel:+201111439728" class="contact-link"><span class="cl-key mono">phone</span><span class="cl-val">+20 111 143 9728</span></a>
+            <a href="https://linkedin.com/in/marwan-khodair" target="_blank" rel="noopener" class="contact-link"><span class="cl-key mono">linkedin</span><span class="cl-val">linkedin.com/in/marwan-khodair</span></a>
+            <a href="https://github.com/0xmarvul" target="_blank" rel="noopener" class="contact-link"><span class="cl-key mono">github</span><span class="cl-val">github.com/0xmarvul</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ───────────── Terminal overlay ───────────── -->
+  <div class="term-overlay" id="termOverlay" hidden>
+    <div class="term-overlay-bg" data-term-close></div>
+    <div class="terminal" id="terminal" role="dialog" aria-modal="true" aria-label="Interactive terminal">
+      <div class="terminal-bar">
+        <span class="tdot r" data-term-close title="close"></span><span class="tdot y"></span><span class="tdot g"></span>
+        <span class="terminal-title">marwan@0xmarvul: ~</span>
+        <button class="term-x" id="termClose" aria-label="Close terminal">&times;</button>
+      </div>
+      <div class="terminal-body" id="terminalBody" tabindex="0">
+        <div class="term-output" id="termOutput"></div>
+        <form class="term-line" id="termForm" hidden autocomplete="off">
+          <span class="t-prompt">marwan@0xmarvul</span><span class="t-dim">:</span><span class="t-key">~</span><span class="t-dim">$</span>
+          <input class="term-input" id="termInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal input" />
+        </form>
+      </div>
+      <p class="terminal-hint mono">try: <span>help</span> · <span>whoami</span> · <span>writeups</span> · <span>exit</span></p>
+    </div>
+  </div>
+
+  <!-- ───────────── Writeup reading modal ───────────── -->
+  <div class="wu-modal" id="wuModal" hidden>
+    <div class="wu-modal-overlay" data-close></div>
+    <div class="wu-modal-panel" role="dialog" aria-modal="true">
+      <button class="wu-modal-close" id="wuClose" aria-label="Close">&times;</button>
+      <div class="wu-modal-body" id="wuBody"></div>
+    </div>
+  </div>
+
+  <!-- Full stories (hidden, loaded into the modal) -->
+  <div class="wu-stories" hidden aria-hidden="true">
+
+    <article id="wu-full-dna" class="wu-story">
+      <div class="wu-story-top"><span class="wu-sev crit">Critical</span><span class="mono wu-story-meta">Enterprise supply-chain portal · Jul 2026</span></div>
+      <h2 class="wu-story-title">The Token That Signed Itself: How <code>AAAA</code> Got Me 417 Live Employee Accounts</h2>
+      <h4>The box that should not have mattered</h4>
+      <p>I was poking around a non-production portal that was wired to real production data. That combination always gets my attention. Test environments rarely get the same security treatment as prod, but they almost always share the same database, so a "test" server ends up being a Critical.</p>
+      <p>The portal had a React frontend and a JSON API. Two route groups stood out: <code>/api/home/</code> for session stuff, and <code>/api/selfservice/</code> for the features. Any app that has a concept of "self" has a place where it forgets to check <em>which</em> self you are.</p>
+      <h4>A gate with something behind it</h4>
+      <p>First question: does this thing even care if I am logged in?</p>
+      <pre class="wu-code"><code>curl -sk -o /dev/null -w "%{http_code}\n" -X POST \
+  "https://[REDACTED]/api/selfservice/getActiveUser" \
+  -H "Content-Type: application/json" -d '{"userId":[REDACTED_ID]}'</code></pre>
+      <p>It said no. Good. That tells me two things: there is a gate, and something is behind it. An endpoint that refuses you is interesting.</p>
+      <h4>AAAA, the most disrespectful thing you can do to a JWT</h4>
+      <p>The frontend sent an <code>X-OIDC-Token</code> header with every request, a JWT in the normal SSO shape. So I did the most disrespectful thing you can do to a JWT: I made my own.</p>
+      <pre class="wu-code"><code>FORGED="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.&lt;payload&gt;.AAAA"</code></pre>
+      <p>The payload says something like <code>{ "sub": "M#####", "exp": 2000000000 }</code>. The signature, the part that is supposed to prove the token is real, is the string <code>AAAA</code>. Four letters. No <code>alg:none</code>, no <code>kid</code> trick, no cracking. I just typed four A's and sent it. It worked. The backend read the claims and never checked whether the token was signed by anyone it trusted.</p>
+      <h4>A session from nothing</h4>
+      <p>Now I needed a session. There was a <code>getRefreshToken</code> endpoint whose job was to trade a refresh token for a fresh access token. I sent it my fake JWT.</p>
+      <pre class="wu-code"><code>TOKEN=$(curl -sk -X POST "https://[REDACTED]/api/home/getRefreshToken" \
+  -H "X-OIDC-Token: $FORGED" -H "Content-Type: application/json" \
+  -d '{"refreshToken":"754poq1[REDACTED]","userId":[REDACTED_ID]}' \
+  | grep -oE '"access_token":"[^"]+"' | cut -d'"' -f4)</code></pre>
+      <p>No OIDC session. No real bearer token. No password, no MFA, no cookie. Just my fake JWT with four A's for a signature. And it gave me back a real <code>access_token</code>. I had a working session for a portal I had never logged into.</p>
+      <h4>73,562 bytes, the whole thing</h4>
+      <pre class="wu-code"><code>curl -sk -X POST "https://[REDACTED]/api/selfservice/getActiveUser" \
+  -H "X-OIDC-Token: $FORGED" -H "token: $TOKEN" \
+  -H "Content-Type: application/json" -d '{"userId":[REDACTED_ID]}'</code></pre>
+      <p>73,562 bytes came back. Not my profile. The whole thing: 417 user accounts, each with full name, corporate username, email, internal numeric user ID, account status, approval status, profile type. The only check the app did was match the <code>userId</code> I sent against the <code>sub</code> in my token. That proves I am who I say I am. It never once asked whether I am allowed to see the other 416 people.</p>
+      <h4>Why 417 was the scary part</h4>
+      <p>The server filtered the list for me before returning it. Every record had <code>status: 1</code>, all active, 407 approved. Not a stale dump, a clean current directory of people with working access right now. The emails were not all one domain: 23 at a large global consultancy, 3 at a third-party vendor, 3 personal Gmail addresses on active accounts. The external contractor accounts are the interesting ones: named people, live access, outside the company's own phishing training. And every record carried the internal numeric ID every other endpoint uses, so the response was the directory for the next attack.</p>
+      <h4>Twenty more doors</h4>
+      <p>The same broken authorization appeared on 20+ other endpoints on the same host, reads and writes both. From a text editor and one curl command, with no credentials of any kind, you get a pre-filtered current list of 417 people with working access, named contractors outside the company's controls, the internal ID space to reach any other endpoint, and a door open on 20+ routes. Phishing, credential stuffing, helpdesk impersonation, vendor fraud. They all start from this one response.</p>
+    </article>
+
+    <article id="wu-full-workforce" class="wu-story">
+      <div class="wu-story-top"><span class="wu-sev crit">Critical</span><span class="mono wu-story-meta">Enterprise coaching platform · Aug 2026</span></div>
+      <h2 class="wu-story-title">The Menu Was Hidden, The Data Wasn't: A 3-Permission Account Reads the Entire 37,712-Person Workforce</h2>
+      <h4>The app that trusted the front end</h4>
+      <p>The target was an enterprise coaching tool for frontline call-centre agents. It authenticates every request, the token is a JWT, and the token carries a <code>tasks[]</code> array, the caller's permission set. The Angular front end reads <code>tasks[]</code> to decide which menus and routes to show you. That is the whole security model, and the problem is that it is the <em>entire</em> security model: the API controllers validate the token's signature and expiry, then serve the data, and never once consult <code>tasks[]</code>.</p>
+      <h4>Authentication yes, authorization no</h4>
+      <p>Before claiming an access-control bug you have to rule out the boring explanation, that the endpoint is simply public. So I hit the "get all users" endpoint two ways: with no token, and with a structurally valid but forged token.</p>
+      <pre class="wu-code"><code>curl -s -o /dev/null -w "%{http_code}\n" \
+  "https://[REDACTED]/api/ImcUser/GetAllJoined"
+# -> 401
+
+curl -s -o /dev/null -w "%{http_code}\n" \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJmYWtlIjoxfQ.zzzz" \
+  "https://[REDACTED]/api/ImcUser/GetAllJoined"
+# -> 401</code></pre>
+      <p>Both rejected. Good. The endpoint is genuinely protected against anonymous callers and forged tokens. The gap is not authentication, it is authorization: it never checks what a <em>valid</em> caller is actually allowed to do.</p>
+      <h4>The lowest role in the building</h4>
+      <p>I logged in as an Agent (NPW) account, the lowest tier in the application. Its token carries exactly three permissions.</p>
+      <pre class="wu-code"><code>{
+  "roleName": "Agent (NPW)",
+  "tasks": [
+    {"mnemonic": "DASHBOARD"},
+    {"mnemonic": "RPT"},
+    {"mnemonic": "DASHBOARD_AGENT_VIEW"}
+  ]
+}</code></pre>
+      <p>No <code>ADMIN_VIEW_USERS</code>. No <code>RPT_ALL_HIERARCHIES</code>. For comparison, the Administrator token carries 34 permissions. On paper, this Agent can see a dashboard and a basic report. That is it.</p>
+      <h4>Byte-for-byte, the Agent sees what the Admin sees</h4>
+      <pre class="wu-code"><code>curl -s -H "Authorization: Bearer $AGENT" \
+  "https://[REDACTED]/api/ImcUser/GetAllJoined" -o agent_dump.json
+# HTTP 200, 15,833,753 bytes</code></pre>
+      <p>Fifteen megabytes. <strong>37,712 workforce records.</strong> Full names, internal SSO usernames, work centres, employment classifications, and reporting lines. I pulled the same endpoint with an Administrator token and compared: the two responses were byte-for-byte identical. The lowest-privilege role receives exactly the Administrator's dataset, with no filtering, redaction, scoping, or pagination. The same pattern held on the hierarchy endpoints: 36,645 supervisor relationships, the complete org graph, and 16,401 external contractor records across hundreds of named third-party vendor sites.</p>
+      <h4>The root cause lives in the browser</h4>
+      <p>The Angular route guard checks the required permissions client-side with a <code>hasPermission()</code> call, and redirects you away from a page if your <code>tasks[]</code> does not contain the right mnemonic. That runs in <em>your</em> browser. The server-side controller behind the page never performs the equivalent check. Hiding a menu item is not an access control, the endpoint stays directly callable with any valid token. On top of that, the listing and hierarchy endpoints are unscoped and unpaginated, so they return the whole organisation rather than the caller's own branch of it. One request, every record.</p>
+      <h4>It wasn't just reads</h4>
+      <p>The same missing check covered the write path. Using the same 3-permission Agent token, the role-assignment endpoint answered with a validation error, which is itself the tell:</p>
+      <pre class="wu-code"><code>curl -s -X PUT -H "Authorization: Bearer $AGENT" -H "Content-Type: application/json" \
+  -d '{}' "https://[REDACTED]/api/ImcUser/999999999"
+# -> {"errors":["The field Name is mandatory","The field Email is mandatory",
+#               "Field EmpId is mandatory","Field RoleId is mandatory"]}</code></pre>
+      <p>The lowest-privileged role was admitted into the role-assignment endpoint and politely told which fields to submit. <code>RoleId</code> is a client-supplied field, and <code>RoleId</code> 2 is Administrator. The impersonation endpoint behaved the same way. Both rejected anonymous and forged callers at 401, and returned the identical response to the 3-permission Agent and the 34-permission Administrator. So the gap is not just mass disclosure, it is vertical privilege escalation: assign yourself Administrator, or impersonate any named employee.</p>
+      <p>I deliberately did not complete either write, because doing so on production would have modified a real personnel record or impersonated a real person. The validation responses prove the authorization is missing on the write path exactly as on the read path, without my having to touch a single real record.</p>
+      <h4>Why it mattered</h4>
+      <p>The user base of this tool is the whole care organisation, roughly 37,712 people, including 16,401 external contractors at third-party vendors well outside the company's own security authority. Every one of them could issue a single request and obtain a complete, current roster of the workforce. The org graph resolves any individual to their coach, manager, GM and VP by name, a precision kit for impersonating a specific manager to a specific subordinate. And the same missing check on the write path meant any of those accounts could escalate to Administrator or impersonate a named employee. The entire model rested on a function that runs in the browser.</p>
+    </article>
+
+    <article id="wu-full-training" class="wu-story">
+      <div class="wu-story-top"><span class="wu-sev high">High</span><span class="mono wu-story-meta">Enterprise platform · Aug 2026</span></div>
+      <h2 class="wu-story-title">The Parameter That Believed Anyone</h2>
+      <h4>The platform</h4>
+      <p>This is a large enterprise's training-management system for call-centre staff. It tracks coaching completions, huddle attendance, individual platform activity and management-chain data for thousands of employees and vendor contractors across contact centres in multiple countries. Years of records, personal data, the kind of system that knows not just what someone completed but when they were online and what they were doing.</p>
+      <p>I came in holding a token for an Agent (NPW) account, the lowest role on the platform. Dashboard, reporting, agent view. Nothing elevated.</p>
+      <h4>The field that did not ask</h4>
+      <p>Every call that fetched training data had the same shape: an endpoint named <code>GetByEmpId</code> or <code>GetByRepEmpId</code>, with an <code>empId</code> value somewhere in the request. <code>empId</code> is the company's internal employee identifier. My own token carried an <code>empId</code> claim too. So, one question: does the server use the empId from the <em>token</em>, or the empId from the <em>request</em>?</p>
+      <pre class="wu-code"><code>curl -sk -H "Authorization: Bearer $T" \
+  "https://[REDACTED]/api/TrainingLog/GetByRepEmpId?empId=[REDACTED_ID]"</code></pre>
+      <p>I pointed it at a vendor sales rep at a contact centre in the Philippines. Different business unit, different country, no reporting relationship to me. The response came back 200, 72,428 bytes. 97 records. Three years of training history. Every record carried the session name, category, completion date, and the full management chain: coach, senior manager, GM and VP, each with employee ID and full name. The complete multi-year training history of someone I had never interacted with, returned without a question.</p>
+      <h4>Seven for seven</h4>
+      <p>I ran the same request against six more employee IDs from different roles, locations and units. All seven returned 200. The ones with no records returned an empty array. Not one, ever, returned a 403. Whatever empId you sent, the endpoint answered. It had no concept of a record the caller was not entitled to see.</p>
+      <h4>Five years of clicks</h4>
+      <p>Then the activity log. <code>HuddleUsage/GetByEmpId</code> returns one row per individual platform interaction, timestamped to the second, going back to 2021. Every section a person opened, every piece of content they engaged with, the exact second they were active, across five years. Training records are personnel data. This is a behavioural archive, and it was there for any colleague with a login to read.</p>
+      <h4>Stopping before the commit</h4>
+      <p>The write path assembles the request body from client state and puts <code>empId</code> straight into it, then runs an INSERT. I sent another employee's empId with a <code>huddleId</code> I knew did not exist, to see whether the INSERT reached the database before any ownership check.</p>
+      <pre class="wu-code"><code>curl -sk -H "Authorization: Bearer $T" -H 'Content-Type: application/json' \
+  -d '{"huddleId":999999999,"trainingDate":"2026-08-13","empId":"[REDACTED_ID]",
+       "empIds":["[REDACTED_ID]"],"resourceIds":[]}' \
+  "https://[REDACTED]/api/TrainingLog/Add"</code></pre>
+      <p>I got a database error, a foreign-key constraint on the Huddle table. The server had passed authentication, entered the controller, built the SQL and handed it to the engine. The only failure was the fake <code>huddleId</code>. The empId in the body never triggered a check at any layer. A real huddleId would commit a falsified training completion against a real employee. I stopped there.</p>
+      <h4>The code that got it right</h4>
+      <p>One endpoint in the same codebase, <code>QuizResults/GetByEmpId</code>, resolves the employee from the token and takes no caller-supplied parameter. The same team wrote both. One is correct; the others just were not applied the same way. Triaged High, within 25 hours of submission. The part that stayed with me is the activity log: a per-click record of what a named person was paying attention to, when, over years, with no protection at all.</p>
+    </article>
+
+    <article id="wu-full-wallet" class="wu-story">
+      <div class="wu-story-top"><span class="wu-sev high">High</span><span class="mono wu-story-meta">Major tech platform · Feb 2026</span></div>
+      <h2 class="wu-story-title">They Said No Sensitive Data: Finding It Inside an Apple Wallet Archive</h2>
+      <h4>An admin panel with the door propped open</h4>
+      <p>The target was a major tech company's digital loyalty-card platform. It issues Apple Wallet passes, runs marketing campaigns, generates QR codes, and pushes updates straight into the wallets that hold its cards. I opened the stage admin panel at <code>/admin</code> in a fresh incognito window. No cookie, no token, no login prompt, no redirect. It just loaded.</p>
+      <p>And not a login wall, the actual control room: 1,247 total cards, 892 active users, 156 collections, live counters with campaign timestamps from that same week. An unauthenticated stranger was standing inside the dashboard the operators use to run the platform.</p>
+      <h4>It wasn't read-only</h4>
+      <p>A dashboard you can only stare at is one thing. The real question is whether the panel can <em>write</em>. So I walked the full campaign-creation flow, named one <code>marvul_poc_2026</code>, and saved it.</p>
+      <pre class="wu-code"><code># new campaign persisted with a real server timestamp, no auth of any kind
+POST /admin  ->  campaign "marvul_poc_2026" created, visible in the live list</code></pre>
+      <p>It persisted. A new row with a real timestamp, sitting in the campaign list next to legitimate ones. From there every management surface was open: collections with locale targeting, QR label configuration, reusable templates, and the Rules, Replay and Notifications tabs. Full create, read, update and delete over the platform's marketing operations, with zero authentication.</p>
+      <h4>"No PII, no sensitive data"</h4>
+      <p>I reported it. It came back confirmed, but rated Medium, with a note: the panel exposes no PII and no sensitive data. That read the dashboard surface, the pretty counters, and stopped at the door. The admin panel is not the finding, it is the entrance to it. What mattered was what you could reach once you were through. So I went back in and mapped the room.</p>
+      <h4>One URL hands you the whole API</h4>
+      <pre class="wu-code"><code>/api/swagger-ui/index.html
+/api/v3/api-docs</code></pre>
+      <p>The Swagger UI loaded with no credentials. A full OpenAPI specification: 100+ endpoints, every request and response schema documented, user progress by <code>userId</code>, device tracking by <code>deviceId</code>, push delivery, admin delivery-status, campaign and card and collection management, and the Apple Wallet web-service routes. Before this I had a form. After it I had a labelled map of the entire platform, and every endpoint below came straight off it.</p>
+      <h4>Enumerating users, orgs and tokens</h4>
+      <p>The listings answered unauthenticated, I just supplied the org header the docs told me about:</p>
+      <pre class="wu-code"><code>curl "https://[REDACTED]/api/v1/campaigns" -H "X-Organization-Id: dev-org"
+curl "https://[REDACTED]/api/v1/cards"     -H "X-Organization-Id: dev-org"</code></pre>
+      <p>Twenty-plus campaigns and twenty-plus cards came back, with <code>hasMore: true</code>, so there were more behind them. Every campaign carried <code>createdBy</code> and <code>organizationId</code>, user and organisation identifiers. Every card carried a <strong>distribution token</strong> and its public card URL, the token that governs how that card is handed out. So much for "no sensitive data": the listing alone leaked who created what, under which org, and a live distribution token for every card on the platform.</p>
+      <h4>The push button was real</h4>
+      <p>The notification routes were not mock-ups either. I sent a push-update to a collection and the server processed it:</p>
+      <pre class="wu-code"><code>curl -X POST "https://[REDACTED]/api/v1/collections/[REDACTED]/push-update?slotNumber=1&amp;targetUpdate=1" \
+  -H "Content-Type: application/json" -d '{}'
+# -> 200 OK  {"devicesUpdated":0,"devicesSkipped":0,"message":"No deliveries found"}</code></pre>
+      <p>Zero devices because I aimed it at an empty collection on purpose, proving the path executes, not spamming real wallets. The 200 confirms an unauthenticated caller can drive the push pipeline. Aimed at a populated campaign, that is arbitrary notifications delivered into real users' Apple Wallets under the brand's own name.</p>
+      <h4>Inside the pass</h4>
+      <p>Now the part that broke the "no sensitive data" line for good. A <code>.pkpass</code> file is just a zip archive, and any public campaign exposes a copy-link that downloads one:</p>
+      <pre class="wu-code"><code>curl "https://[REDACTED]/api/campaign/[REDACTED]/collection/[REDACTED]?sig=[REDACTED]" \
+  --output card.pkpass
+unzip card.pkpass -d card/      # pass.json holds an authenticationToken</code></pre>
+      <p>Inside <code>pass.json</code> is an <code>authenticationToken</code>. In the Apple Wallet model this is the secret Apple's own servers present to fetch an updated pass, so in theory only Apple can trigger one. Here it was sitting in a file anyone could download.</p>
+      <h4>The token that worked on every pass</h4>
+      <p>I took that token and pointed it at a completely different pass, a different card, a different user:</p>
+      <pre class="wu-code"><code>curl "https://[REDACTED]/api/v1/passes/pass.com.[REDACTED].wallet/[REDACTED_CARD_ID]" \
+  -H "Authorization: ApplePass [REDACTED_TOKEN]" --output test.pkpass
+# -> HTTP 200, 179 KB</code></pre>
+      <p>HTTP 200. A full pass I had no relationship to, pulled down with a token lifted from someone else's. The token was not bound to the pass it came from, nor to the user who received it. One token from one public pass authenticated requests for <em>every</em> other pass on the platform. The whole Apple Wallet trust model rests on that token staying secret, and the platform published it to anyone with a copy-link.</p>
+      <h4>The re-assessment</h4>
+      <p>Laid out end to end, "no PII, no sensitive data" did not survive: an unauthenticated admin panel with confirmed write access, a public API map of 100+ endpoints, campaign and card enumeration leaking user and organisation identifiers and live distribution tokens, a push pipeline that executes for anonymous callers, and an Apple Wallet token that worked across every pass on the platform. Severity moved from Medium to High. The admin panel was only the door, everything behind it was the finding. The lesson I kept: a reviewer who stops at the dashboard is rating the door. You have to walk them into the room.</p>
+    </article>
+
+    <article id="wu-full-xss" class="wu-story">
+      <div class="wu-story-top"><span class="wu-sev med">Medium</span><span class="mono wu-story-meta">Major tech platform · Apr 2026</span></div>
+      <h2 class="wu-story-title">The Page That Talked Too Much: A Debug Warning to Reflected XSS</h2>
+      <h4>The page that talked too much</h4>
+      <p>I was mapping a Drupal application in the program's scope, auth wired to Okta. Nothing immediately interesting, until I found the error page. <code>okta-rt-errorpage.php</code> sits at the end of the Okta redirect flow and renders a message when authentication fails. I loaded it with no parameters, just to see what it said. It said more than it should have.</p>
+      <h4>Two parameters for free</h4>
+      <pre class="wu-code"><code>Notice: Undefined index: error_code in /var/www/html/[...]/okta-rt-errorpage.php on line 12
+Notice: Undefined index: error in /var/www/html/[...]/okta-rt-errorpage.php on line 15</code></pre>
+      <p>Raw PHP warning output, in the HTML, on a production host with <code>display_errors</code> on. It told me exactly which GET parameters it reads, <code>error_code</code> and <code>error</code>, with file paths attached. The recon step was done before I typed a single character.</p>
+      <h4>It reflects</h4>
+      <pre class="wu-code"><code>GET /okta-rt-errorpage.php?error=test HTTP/1.1</code></pre>
+      <p>The word <code>test</code> appeared in the HTML exactly as sent. No encoding, no transformation. An app that reflects input is not automatically vulnerable; the question is what happens to HTML characters. A <code>&lt;</code> that comes back as <code>&amp;lt;</code> is text. A <code>&lt;</code> that comes back as <code>&lt;</code> is code.</p>
+      <h4>Boom</h4>
+      <pre class="wu-code"><code>GET /okta-rt-errorpage.php?error=&lt;script&gt;alert(1)&lt;/script&gt; HTTP/1.1</code></pre>
+      <p>The alert fired. The script tag passed through the whole pipeline unchanged, no HTML encoding, no CSP to block inline execution. Reflected XSS confirmed on the target origin. The attack is a URL: craft one with a payload in <code>error</code>, deliver it to a logged-in user, and the attacker's JavaScript runs under the target origin, reading JS-accessible cookies and acting as the victim on the same domain. The entry point is an Okta error link, exactly the kind people click without thinking. The leaked file paths from the same <code>display_errors</code> setting were a finding of their own; turning it off closes both.</p>
+    </article>
+
+    <article id="wu-full-github" class="wu-story">
+      <div class="wu-story-top"><span class="wu-sev info">Informational</span><span class="mono wu-story-meta">github/awesome-copilot · public &amp; credited · Jul 2026</span></div>
+      <h2 class="wu-story-title">Five Green Checkmarks I Typed Myself</h2>
+      <h4>The mission</h4>
+      <p><code>github/awesome-copilot</code> is GitHub's public directory of Copilot plugins. Anyone can submit a plugin by opening a PR that adds an entry to <code>plugins/external.json</code>. A bot runs quality gates and posts a results table so maintainers can see at a glance whether your submission is any good. Two words should make any hunter sit up: "anyone can." And one line from the workflow:</p>
+      <pre class="wu-code"><code>on: pull_request_target</code></pre>
+      <p><code>pull_request_target</code> runs with the base repo's permissions on your fork's content. The code is yours, but the token is theirs.</p>
+      <h4>Following the taint</h4>
+      <pre class="wu-code"><code>my fork's plugins/external.json
+   -> plugin.name          (I fully control this string)
+   -> detect-changed-plugins
+   -> run-quality-gates
+   -> sync-pr-state        (permissions: pull-requests: write + issues: write)
+   -> github-actions[bot] posts a comment containing my string</code></pre>
+      <p>The line that ends the investigation, in <code>eng/external-plugin-quality-gates.mjs</code>, builds a Markdown table row with a template literal: <code>| ${entry.name} | ... |</code>. No escaping. Not of Markdown syntax, and crucially not of the pipe character that defines the table itself.</p>
+      <h4>The pipe does the heavy lifting</h4>
+      <p>A Markdown renderer decides the number of columns from the header row and silently throws away extra cells in a body row. The bot's header is six columns and my name is cell one. So if I stuff my own pipes into the name, my content becomes cells two through six and the real results get pushed off the edge of the table and vanish.</p>
+      <pre class="wu-code"><code>"name": "bbp-test-plugin | ✅ | ✅ | ✅ | ✅ | ✅ |"</code></pre>
+      <p>The raw comment the workflow produced:</p>
+      <pre class="wu-code"><code>| bbp-test-plugin | ✅ | ✅ | ✅ | ✅ | ✅ | | fail | fail | infra_error | not_run | infra_error | [sha] |</code></pre>
+      <p>Everything after my fifth checkmark is the truth, and the truth renders nowhere. A maintainer skimming the table sees five green checkmarks. Every gate actually failed. Those checkmarks were not the bot's opinion, they were a string I typed into a JSON file in my own fork, reprinted by <code>github-actions[bot]</code> in a comment indistinguishable from every other automated report.</p>
+      <h4>Why it is worse than "just a comment"</h4>
+      <p>The gate report is a trust signal: a maintainer reviewing dozens of submissions uses it to decide whether to look closely or wave a PR through. I had write access to it via a JSON field. An attacker submitting a genuinely malicious plugin gets to hand the reviewer a pre-approved-looking scorecard, published under the repo's own bot identity. Not RCE, something quieter: turning the repo's own safety mechanism into the attacker's marketing material.</p>
+      <h4>And now the funny part</h4>
+      <p>I found it hunting the GitHub Bug Bounty Program. The verdict: informational, no bounty, because it is an open-source repo GitHub happens to own, not a GitHub product. But the repo took it seriously: two hardening PRs merged within days, #2444 and #2445, plus extra validation I did not ask for. Not every bug pays. Some just quietly get GitHub to write better code and thank you for it, which, if you squint, is the entire point.</p>
+    </article>
+
+  </div>
+
+  <script src="script.js?v=3"></script>
 </body>
 </html>

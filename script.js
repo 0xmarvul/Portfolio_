@@ -1,239 +1,258 @@
-// Matrix Rain Effect - FIXED VERSION WITH MORE VISIBLE CHARACTERS
-const canvas = document.getElementById('matrix-canvas');
-const ctx = canvas.getContext('2d');
+/* =========================================================
+   0xMarvul // Command Center (v3)
+   ========================================================= */
+(function () {
+  "use strict";
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-// Set canvas size
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
+  /* ---------- Constellation background ---------- */
+  const canvas = $("#bgCanvas");
+  if (canvas && !reduce) {
+    const ctx = canvas.getContext("2d");
+    let w, h, nodes = [], mouse = { x: -9999, y: -9999 };
+    const DPR = Math.min(window.devicePixelRatio || 1, 2);
+    const resize = () => {
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = w * DPR; canvas.height = h * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      const count = Math.min(95, Math.round((w * h) / 16000));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+      }));
+    };
+    resize();
+    window.addEventListener("resize", resize);
+    window.addEventListener("mousemove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    window.addEventListener("mouseleave", () => { mouse.x = -9999; mouse.y = -9999; });
 
-// Matrix characters
-const matrixChars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-const fontSize = 16; // Increased from 14 to 16 for better visibility
-const columns = Math.floor(canvas.width / fontSize);
-const drops = [];
-
-// Initialize drops
-for (let i = 0; i < columns; i++) {
-    drops[i] = Math.floor(Math.random() * -100);
-}
-
-function drawMatrix() {
-    // Semi-transparent black background to create trail effect
-    ctx.fillStyle = 'rgba(10, 10, 10, 0.05)';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    
-    // Set the text color and font
-    ctx.fillStyle = '#4db8b8'; // Calm cyan color
-    ctx.font = fontSize + 'px monospace';
-    
-    // Draw characters
-    for (let i = 0; i < drops.length; i++) {
-        const char = matrixChars[Math.floor(Math.random() * matrixChars.length)];
-        const x = i * fontSize;
-        const y = drops[i] * fontSize;
-        
-        // Draw the character
-        ctx.fillText(char, x, y);
-        
-        // Reset drop to top randomly after it reaches bottom
-        if (y > canvas.height && Math.random() > 0.975) {
-            drops[i] = 0;
+    const LINK = 132, LINKM = 168;
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const n of nodes) {
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > w) n.vx *= -1;
+        if (n.y < 0 || n.y > h) n.vy *= -1;
+      }
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
+          if (d < LINK) {
+            ctx.strokeStyle = `rgba(0,217,255,${(1 - d / LINK) * 0.16})`;
+            ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
         }
-        
-        // Increment Y coordinate
-        drops[i]++;
-    }
-}
-
-// Run the animation
-setInterval(drawMatrix, 50);
-
-// Resize canvas on window resize
-window.addEventListener('resize', () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    
-    // Recalculate columns and reinitialize drops
-    const newColumns = Math.floor(canvas.width / fontSize);
-    drops.length = 0;
-    for (let i = 0; i < newColumns; i++) {
-        drops[i] = Math.floor(Math.random() * -100);
-    }
-});
-
-// Smooth Scroll Navigation
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
+        const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+        if (md < LINKM) {
+          ctx.strokeStyle = `rgba(0,217,255,${(1 - md / LINKM) * 0.4})`;
+          ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
+        ctx.fillStyle = md < LINKM ? "rgba(0,217,255,0.9)" : "rgba(120,160,190,0.5)";
+        ctx.beginPath(); ctx.arc(a.x, a.y, md < LINKM ? 2.4 : 1.6, 0, Math.PI * 2); ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    };
+    draw();
+  }
+
+  /* ---------- Cursor glow ---------- */
+  const glow = $(".cursor-glow");
+  if (glow && window.matchMedia("(pointer:fine)").matches && !reduce) {
+    window.addEventListener("mousemove", (e) => { glow.style.opacity = "1"; glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; });
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  const reveals = $$(".reveal");
+  if (reduce) reveals.forEach((el) => el.classList.add("in"));
+  else {
+    const io = new IntersectionObserver((ents) => {
+      ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    reveals.forEach((el) => io.observe(el));
+  }
+
+  /* ---------- Typed role ---------- */
+  const typedEl = $("#typed");
+  const roles = ["Bug Bounty Hunter", "Penetration Tester", "Web & API Pentester", "Ethical Hacker"];
+  if (typedEl && !reduce) {
+    let ri = 0, ci = 0, del = false;
+    const tick = () => {
+      const word = roles[ri];
+      typedEl.textContent = word.slice(0, ci);
+      if (!del && ci < word.length) { ci++; setTimeout(tick, 70); }
+      else if (!del && ci === word.length) { del = true; setTimeout(tick, 1500); }
+      else if (del && ci > 0) { ci--; setTimeout(tick, 34); }
+      else { del = false; ri = (ri + 1) % roles.length; setTimeout(tick, 350); }
+    };
+    tick();
+  } else if (typedEl) typedEl.textContent = roles[0];
+
+  /* ---------- Counters ---------- */
+  const counters = $$("[data-count]");
+  const animateCount = (el) => {
+    const target = parseInt(el.getAttribute("data-count"), 10);
+    const suffix = el.getAttribute("data-suffix") || "";
+    if (reduce) { el.textContent = target + suffix; return; }
+    const dur = 1300, start = performance.now();
+    const step = (now) => {
+      const p = Math.min((now - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + (p === 1 ? suffix : "");
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if (counters.length) {
+    const co = new IntersectionObserver((ents) => {
+      ents.forEach((en) => { if (en.isIntersecting) { animateCount(en.target); co.unobserve(en.target); } });
+    }, { threshold: 0.5 });
+    counters.forEach((c) => co.observe(c));
+  }
+
+  /* ---------- Active nav + mobile toggle ---------- */
+  const navMap = {};
+  $$(".side-nav a").forEach((a) => { navMap[a.getAttribute("href").slice(1)] = a; });
+  const spy = new IntersectionObserver((ents) => {
+    ents.forEach((en) => {
+      if (en.isIntersecting) {
+        Object.values(navMap).forEach((a) => a && a.classList.remove("active"));
+        const a = navMap[en.target.id]; if (a) a.classList.add("active");
+      }
     });
-});
+  }, { threshold: 0.2, rootMargin: "-20% 0px -60% 0px" });
+  $$("section[id]").forEach((s) => spy.observe(s));
 
-// Glitch Effect on Hero Title
-const glitchText = document.querySelector('.glitch-text');
-let glitchInterval;
+  const navToggle = $("#navToggle");
+  if (navToggle) navToggle.addEventListener("click", () => document.body.classList.toggle("nav-open"));
+  $$(".side-nav a, .id-actions a").forEach((a) => a.addEventListener("click", () => document.body.classList.remove("nav-open")));
 
-function triggerGlitch() {
-    let iterations = 0;
-    const maxIterations = 10;
-    
-    glitchInterval = setInterval(() => {
-        if (iterations >= maxIterations) {
-            clearInterval(glitchInterval);
-            return;
-        }
-        
-        const offset = Math.random() * 4 - 2;
-        glitchText.style.transform = `translate(${offset}px, ${offset}px)`;
-        
-        setTimeout(() => {
-            glitchText.style.transform = 'translate(0, 0)';
-        }, 50);
-        
-        iterations++;
-    }, 100);
-}
+  /* ---------- Writeup reading modal ---------- */
+  const wuModal = $("#wuModal"), wuBody = $("#wuBody"), wuClose = $("#wuClose");
+  const closeWu = () => { if (!wuModal) return; wuModal.hidden = true; wuBody.innerHTML = ""; document.body.style.overflow = ""; };
+  if (wuModal && wuBody) {
+    const openWu = (id) => {
+      const full = $("#wu-full-" + id); if (!full) return;
+      wuBody.innerHTML = full.innerHTML; wuModal.hidden = false; document.body.style.overflow = "hidden"; wuModal.scrollTop = 0;
+    };
+    $$(".wu-card").forEach((c) => c.addEventListener("click", () => openWu(c.getAttribute("data-wu"))));
+    if (wuClose) wuClose.addEventListener("click", closeWu);
+    $$("[data-close]", wuModal).forEach((el) => el.addEventListener("click", closeWu));
+  }
 
-// Trigger glitch effect every 5 seconds
-setInterval(triggerGlitch, 5000);
+  /* ---------- Interactive terminal (overlay) ---------- */
+  const termOverlay = $("#termOverlay"), termBody = $("#terminalBody"), termOut = $("#termOutput"),
+        termForm = $("#termForm"), termInput = $("#termInput"), termLaunch = $("#termLaunch"), termClose = $("#termClose");
+  let openTerm = () => {}, closeTerm = () => {};
 
-// Calculate Bug Bounty Duration
-function calculateDuration() {
-    const startDate = new Date('2025-08-01');
-    const currentDate = new Date();
-    
-    const diffTime = Math.abs(currentDate - startDate);
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    
-    const months = Math.floor(diffDays / 30);
-    const days = diffDays % 30;
-    
-    let durationText = '';
-    if (months > 0) {
-        durationText = `${months} Month${months > 1 ? 's' : ''}`;
-        if (days > 0) {
-            durationText += ` ${days} Day${days > 1 ? 's' : ''}`;
-        }
-    } else {
-        durationText = `${days} Day${days > 1 ? 's' : ''}`;
-    }
-    
-    const durationElement = document.getElementById('hunting-duration');
-    if (durationElement) {
-        durationElement.textContent = durationText;
-    }
-}
+  if (termOverlay && termBody && termOut && termForm && termInput) {
+    let booted = false;
+    const P = '<span class="t-prompt">marwan@0xmarvul</span><span class="t-dim">:</span><span class="t-key">~</span><span class="t-dim">$</span>';
+    const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const scrollB = () => { termBody.scrollTop = termBody.scrollHeight; };
+    const println = (html = "") => { termOut.insertAdjacentHTML("beforeend", html + "\n"); scrollB(); };
+    const goto = (sel) => { closeTerm(); const el = $(sel); if (el) setTimeout(() => el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }), 80); };
 
-// Calculate duration on page load
-calculateDuration();
+    const boot = [
+      `${P} <span class="t-cmd">whoami</span>`, "marwan_khodair", "",
+      `${P} <span class="t-cmd">cat profile.json</span>`, "{",
+      '  <span class="t-key">"handle"</span>:    <span class="t-str">"0xMarvul"</span>,',
+      '  <span class="t-key">"focus"</span>:     [<span class="t-str">"Web"</span>, <span class="t-str">"API"</span>, <span class="t-str">"Android"</span>],',
+      '  <span class="t-key">"platforms"</span>: [<span class="t-str">"HackerOne"</span>, <span class="t-str">"Intigriti"</span>],',
+      '  <span class="t-key">"accepted"</span>:  <span class="t-str">"70+"</span>', "}", "",
+      `<span class="t-ok">[+]</span> 70+ vulnerabilities accepted &middot; Top 5 on Yahoo`,
+      `<span class="t-dim">type</span> <span class="t-cmd">help</span> <span class="t-dim">to explore &middot;</span> <span class="t-cmd">exit</span> <span class="t-dim">to close</span>`,
+    ];
 
-// Update duration every hour
-setInterval(calculateDuration, 3600000);
+    const commands = {
+      help: () => println([
+        "available commands:",
+        '  <span class="t-cmd">whoami</span>      who is 0xMarvul',
+        '  <span class="t-cmd">about</span>       background and focus',
+        '  <span class="t-cmd">skills</span>      tools and domains',
+        '  <span class="t-cmd">writeups</span>    jump to the writeups',
+        '  <span class="t-cmd">experience</span>  work history',
+        '  <span class="t-cmd">projects</span>    things I built',
+        '  <span class="t-cmd">contact</span>     how to reach me',
+        '  <span class="t-cmd">social</span>      github / linkedin / x',
+        '  <span class="t-cmd">clear</span>       clear the screen',
+        '  <span class="t-cmd">exit</span>        close the terminal',
+      ].join("\n")),
+      whoami: () => println("marwan_khodair &mdash; penetration tester and bug bounty hunter. 70+ accepted, top 5 on Yahoo."),
+      about: () => { println('<span class="t-ok">&rarr;</span> opening About'); goto("#about"); },
+      experience: () => { println('<span class="t-ok">&rarr;</span> opening Experience'); goto("#experience"); },
+      writeups: () => { println('<span class="t-ok">&rarr;</span> 6 writeups &mdash; opening'); goto("#writeups"); },
+      projects: () => { println('<span class="t-ok">&rarr;</span> opening Projects'); goto("#projects"); },
+      skills: () => println([
+        "web / api / android security",
+        '  <span class="t-str">tools</span>    Burp Suite, Nmap, Metasploit, FFUF, sqlmap, Subfinder, Amass',
+        '  <span class="t-str">domains</span>  IDOR/BOLA, SSRF, XSS, SQLi, JWT, auth bypass, business logic',
+        '  <span class="t-str">langs</span>    Python, C++',
+      ].join("\n")),
+      contact: () => { println('<span class="t-ok">[+]</span> email: <a href="mailto:marwankhodair0@gmail.com">marwankhodair0@gmail.com</a>'); goto("#contact"); },
+      social: () => println([
+        '  github    <a href="https://github.com/0xmarvul" target="_blank" rel="noopener">github.com/0xmarvul</a>',
+        '  linkedin  <a href="https://linkedin.com/in/marwan-khodair" target="_blank" rel="noopener">linkedin.com/in/marwan-khodair</a>',
+        '  x         <a href="https://x.com/0xmarvul" target="_blank" rel="noopener">x.com/0xmarvul</a>',
+      ].join("\n")),
+      github: () => commands.social(), linkedin: () => commands.social(),
+      ls: () => println('<span class="t-key">about</span>  <span class="t-key">experience</span>  <span class="t-key">writeups</span>  <span class="t-key">projects</span>  <span class="t-key">skills</span>  <span class="t-key">contact</span>'),
+      clear: () => { termOut.innerHTML = ""; },
+      exit: () => closeTerm(),
+      sudo: () => println('<span class="t-err">marwan is not in the sudoers file.</span> This incident will be reported. <span class="t-dim">(nice try)</span>'),
+      hire: () => println('<span class="t-ok">[+]</span> excellent decision. run <span class="t-cmd">contact</span> &mdash; the fastest route is email.'),
+      hireme: () => commands.hire(),
+      cat: (a) => println(a[0] === "flag.txt" ? '<span class="t-str">flag{th3_r3al_fl4g_was_th3_bugs_we_f0und_along_the_way}</span>' : "usage: cat &lt;file&gt;"),
+    };
 
-// Fade-in Animation on Scroll
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
+    const runCommand = (raw) => {
+      const cmd = raw.trim();
+      println(`${P} <span class="t-cmd">${esc(cmd)}</span>`);
+      if (!cmd) return;
+      const parts = cmd.split(/\s+/), name = parts[0].toLowerCase(), fn = commands[name];
+      if (fn) fn(parts.slice(1), cmd);
+      else println(`<span class="t-err">command not found:</span> ${esc(name)} &mdash; type <span class="t-cmd">help</span>`);
+    };
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
+    const startBoot = () => {
+      if (reduce) { termOut.innerHTML = boot.join("\n") + "\n"; termForm.hidden = false; termInput.focus(); return; }
+      let i = 0;
+      const step = () => {
+        if (i >= boot.length) { termForm.hidden = false; termInput.focus(); scrollB(); return; }
+        println(boot[i]); const line = boot[i]; i++;
+        setTimeout(step, line.includes("t-cmd") ? 300 : 110);
+      };
+      step();
+    };
+    closeTerm = () => { termOverlay.hidden = true; document.body.style.overflow = ""; };
+    openTerm = () => {
+      termOverlay.hidden = false; document.body.style.overflow = "hidden";
+      if (!booted) { booted = true; startBoot(); } else setTimeout(() => termInput.focus(), 40);
+    };
+
+    const hist = []; let hi = 0;
+    termForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = termInput.value; if (v.trim()) { hist.push(v); hi = hist.length; }
+      runCommand(v); termInput.value = "";
     });
-}, observerOptions);
-
-// Observe all fade-in elements
-document.querySelectorAll('.fade-in').forEach(el => {
-    observer.observe(el);
-});
-
-// Typing Effect for Subtitle
-const typingText = document.querySelector('.typing-text');
-if (typingText) {
-    const originalText = typingText.textContent;
-    typingText.textContent = '';
-    let charIndex = 0;
-    
-    function typeChar() {
-        if (charIndex < originalText.length) {
-            typingText.textContent += originalText.charAt(charIndex);
-            charIndex++;
-            setTimeout(typeChar, 100);
-        }
-    }
-    
-    // Start typing after a short delay
-    setTimeout(typeChar, 500);
-}
-
-// Add glitch effect to section titles on hover
-document.querySelectorAll('.section-title').forEach(title => {
-    title.addEventListener('mouseenter', () => {
-        let iterations = 0;
-        const interval = setInterval(() => {
-            if (iterations >= 5) {
-                clearInterval(interval);
-                return;
-            }
-            
-            const offset = Math.random() * 3 - 1.5;
-            title.style.transform = `translate(${offset}px, ${offset}px)`;
-            
-            setTimeout(() => {
-                title.style.transform = 'translate(0, 0)';
-            }, 50);
-            
-            iterations++;
-        }, 80);
+    termInput.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp") { e.preventDefault(); if (hi > 0) { hi--; termInput.value = hist[hi] || ""; } }
+      else if (e.key === "ArrowDown") { e.preventDefault(); if (hi < hist.length) { hi++; termInput.value = hist[hi] || ""; } }
+      else if (e.key.toLowerCase() === "l" && e.ctrlKey) { e.preventDefault(); termOut.innerHTML = ""; }
     });
-});
+    termBody.addEventListener("click", () => { if (!termForm.hidden) termInput.focus(); });
+    $$("[data-term-close]", termOverlay).forEach((el) => el.addEventListener("click", closeTerm));
+    if (termClose) termClose.addEventListener("click", closeTerm);
+    if (termLaunch) termLaunch.addEventListener("click", openTerm);
+  }
 
-// Random glitch effect on stat cards - WITH CALMER COLORS
-const statCards = document.querySelectorAll('.stat-card');
-setInterval(() => {
-    const randomCard = statCards[Math.floor(Math.random() * statCards.length)];
-    if (randomCard) {
-        randomCard.style.borderColor = '#b84db8';
-        setTimeout(() => {
-            randomCard.style.borderColor = '#4db8b8';
-        }, 200);
+  /* ---------- Global ESC ---------- */
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (wuModal && !wuModal.hidden) closeWu();
+      else if (termOverlay && !termOverlay.hidden) closeTerm();
     }
-}, 3000);
-
-// Add CRT flicker effect
-let flickerTimeout;
-function flickerScreen() {
-    const crtEffect = document.querySelector('.crt-effect');
-    if (crtEffect && Math.random() > 0.95) {
-        crtEffect.style.opacity = '0.8';
-        setTimeout(() => {
-            crtEffect.style.opacity = '1';
-        }, 50);
-    }
-}
-
-setInterval(flickerScreen, 100);
-
-// Console Easter Egg - WITH CALMER COLORS
-console.log('%c' + `
-╔══════════════════════════════════════╗
-║                                      ║
-║     Welcome to 0xmarvul's Domain    ║
-║                                      ║
-║   Cybersecurity & Bug Bounty Hunter  ║
-║                                      ║
-║   "Hack the planet, secure the web"  ║
-║                                      ║
-╚══════════════════════════════════════╝
-`, 'color: #4db8b8; font-family: monospace; font-size: 14px;');
-
-console.log('%cLooking for something? 👀', 'color: #b84db8; font-size: 16px; font-weight: bold;');
-console.log('%cLet\'s connect: marwankhodair0@gmail.com', 'color: #4db84d; font-size: 14px;');
+  });
+})();
